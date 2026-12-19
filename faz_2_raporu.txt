@@ -1,0 +1,9 @@
+Faz 2
+
+Bugün UyeYonetimi sınıfını yazdım. Üye bilgilerini yine Uye sınıfı
+kontrol ediyor. Aramayı ad soyad, telefon ve e-posta üzerinden yaptım
+(telefonda boşluk olsa da buluyor).
+
+Ekleme, listeleme, güncelleme ve silme için ikinci kişinin hazırlayacağı
+sınıfı kullanacağım. Şimdilik bu çağrıları bir deneme nesnesiyle kontrol
+ettim. Ekrana bağlama işi sonraki fazda.
