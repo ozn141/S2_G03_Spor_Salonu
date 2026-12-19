@@ -1,0 +1,8 @@
+Faz 1
+
+Bugün Uye sınıfını yazdım. Ad, soyad ve telefonu zorunlu tuttum. E-posta
+boş kalabilir diye düşündüm (telefon zaten var). Formdaki alanlar yeterli.
+ID de kayıt sırasında veritabanından gelecek.
+
+Sonraki fazda UyeYonetimi sınıfını yazacağım. Ekrandan gelen işlemleri bu
+sınıf toparlayacak. Kayıt kısmı ikinci kişinin hazırlayacağı sınıfta olacak.
