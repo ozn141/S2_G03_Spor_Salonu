@@ -1,5 +1,7 @@
 import customtkinter as ctk
 
+from gui_members import MEMBERS_TITLE, MembersScreen
+
 
 BACKGROUND = "#181A1D"
 SIDEBAR = "#25282D"
@@ -9,7 +11,7 @@ TEXT = "#F3F4F6"
 MUTED_TEXT = "#9CA3AF"
 
 HOME = "Ana Sayfa"
-SECTIONS = ("Üye Yönetimi", "Üyelik Paketleri", "Üyelik Takibi")
+SECTIONS = (MEMBERS_TITLE, "Üyelik Paketleri", "Üyelik Takibi")
 
 
 class GymApp(ctk.CTk):
@@ -79,6 +81,17 @@ class GymApp(ctk.CTk):
 
         self._homepage = ctk.CTkFrame(content, fg_color="transparent")
         self._homepage.grid_columnconfigure(0, weight=1)
+        self._members = MembersScreen(
+            content,
+            theme={
+                "background": BACKGROUND,
+                "sidebar": SIDEBAR,
+                "panel": PANEL,
+                "accent": ACCENT,
+                "text": TEXT,
+                "secondary": MUTED_TEXT,
+            },
+        )
         self._placeholder = ctk.CTkFrame(content, fg_color=PANEL, corner_radius=12)
         self._build_homepage(self._homepage)
 
@@ -176,12 +189,10 @@ class GymApp(ctk.CTk):
 
     def _show_section(self, section):
         self._heading.configure(text=section)
-        if section == HOME:
-            self._placeholder.grid_forget()
-            self._homepage.grid(row=1, column=0, sticky="nsew")
-        else:
-            self._homepage.grid_forget()
-            self._placeholder.grid(row=1, column=0, sticky="nsew")
+        pages = {HOME: self._homepage, MEMBERS_TITLE: self._members}
+        for page in (*pages.values(), self._placeholder):
+            page.grid_forget()
+        pages.get(section, self._placeholder).grid(row=1, column=0, sticky="nsew")
 
         for destination, button in self._navigation_buttons.items():
             selected = destination == section
