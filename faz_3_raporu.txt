@@ -1,0 +1,6 @@
+Faz 3
+
+Bu fazda üye ekranını UyeYonetimi sınıfına bağladım. Arama, ekleme,
+güncelleme ve silmeyi deneme verileriyle kontrol ettim. Yanlış bilgi
+girdiğimde form açık kaldı ve hatayı düzeltebildim. Bağlantı olmadığında
+uyarı çıktığını da kontrol ettim.

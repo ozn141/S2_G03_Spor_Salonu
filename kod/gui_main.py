@@ -1,6 +1,7 @@
 import customtkinter as ctk
 
 from gui_members import MEMBERS_TITLE, MembersScreen
+from uye_yonetimi import UyeYonetimi
 
 
 BACKGROUND = "#181A1D"
@@ -15,7 +16,7 @@ SECTIONS = (MEMBERS_TITLE, "Üyelik Paketleri", "Üyelik Takibi")
 
 
 class GymApp(ctk.CTk):
-    def __init__(self):
+    def __init__(self, veri_tabani=None):
         ctk.set_appearance_mode("dark")
         super().__init__(fg_color=BACKGROUND)
 
@@ -26,7 +27,7 @@ class GymApp(ctk.CTk):
         self.grid_columnconfigure(1, weight=1)
 
         self._build_sidebar()
-        self._build_content()
+        self._build_content(UyeYonetimi(veri_tabani))
         self._show_section(HOME)
 
     def _build_sidebar(self):
@@ -65,7 +66,7 @@ class GymApp(ctk.CTk):
             button.grid(row=row, column=0, sticky="ew", padx=14, pady=4)
             self._navigation_buttons[section] = button
 
-    def _build_content(self):
+    def _build_content(self, uye_yonetimi):
         content = ctk.CTkFrame(self, fg_color="transparent")
         content.grid(row=0, column=1, sticky="nsew", padx=28, pady=28)
         content.grid_columnconfigure(0, weight=1)
@@ -83,6 +84,7 @@ class GymApp(ctk.CTk):
         self._homepage.grid_columnconfigure(0, weight=1)
         self._members = MembersScreen(
             content,
+            uye_yonetimi=uye_yonetimi,
             theme={
                 "background": BACKGROUND,
                 "sidebar": SIDEBAR,
@@ -193,6 +195,8 @@ class GymApp(ctk.CTk):
         for page in (*pages.values(), self._placeholder):
             page.grid_forget()
         pages.get(section, self._placeholder).grid(row=1, column=0, sticky="nsew")
+        if section == MEMBERS_TITLE:
+            self._members.refresh()
 
         for destination, button in self._navigation_buttons.items():
             selected = destination == section
