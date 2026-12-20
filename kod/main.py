@@ -1,8 +1,8 @@
 from gui_main import GymApp
-
+from veritabani import Veritabani
 
 def main():
-    app = GymApp()
+    app = GymApp(veri_tabani=Veritabani())
     app.mainloop()
 
 
