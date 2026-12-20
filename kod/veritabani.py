@@ -33,3 +33,16 @@ class Veritabani:
         for uye_id, ad, soyad, telefon, eposta in satirlar:
             sonuc.append(Uye(ad, soyad, telefon, eposta or "", uye_id=uye_id))
         return sonuc
+    def uye_guncelle(self,uye):
+        baglanti=self.baglan()
+        baglanti.execute("UPDATE uyeler set ad=?, soyad=?, telefon=?, eposta=? WHERE uye_id=?",
+        (uye.ad, uye.soyad, uye.telefon, uye.eposta or None, uye.uye_id))
+        baglanti.commit()
+        baglanti.close()
+        return uye
+    def uye_sil(self, uye_id):
+        baglanti=self.baglan()
+        baglanti.execute("DELETE FROM uyeler WHERE uye_id=?",(uye_id,))
+        baglanti.commit()
+        baglanti.close()
+        
