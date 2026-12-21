@@ -63,22 +63,17 @@ SQLite entegrasyonu, üyelik paketleri ve üyelik
 takibi modülleri sonraki geliştirme aşamalarında
 tamamlanacaktır.
 
-## Yapay Zekâ Kullanım Beyanı
+# Yapay Zekâ Kullanım Beyanı
 
-ChatGPT; proje planlaması, geliştirme ortamının
-hazırlanması, GitHub işlemleri ve dokümantasyon
-konularında kullanılmıştır.
+Bu proje kapsamında yapay zekâ araçlarından **yalnızca kullanıcı arayüzü (UI) ve veritabanı (database)** katmanlarında destek alınmıştır.
 
-Codex; main.py, gui_main.py ve gui_members.py
-dosyalarının grafik arayüz tasarımı ve GUI kodunun
-hazırlanmasında kullanılmıştır.
+* **UI Katmanı:** CustomTkinter ekran düzeni, tema ve yerleşim desteği için Claude'dan yardım alınmıştır.
+* **Veritabanı Katmanı:** Şema ve sorgu düzenlemelerinde Codex'ten yardım alınmıştır.
+* **İş Mantığı ve OOP Sınıfları:** Üyelik takibi, üye yönetimi ve paket yönetimi sınıfları ile iş kuralları ekip tarafından geliştirilmiştir.
 
-Üye yönetimine ait OOP sınıfları, iş mantığı, veri
-doğrulama ve hata yönetimi öğrenci tarafından
-bağımsız olarak geliştirilmiştir.
+## Sorumluluk ve Doğrulama
 
-Diğer grup üyelerinin yapay zekâ kullanım bilgileri
-ilgili geliştirme aşamalarından sonra eklenecektir.
+Üretilen tüm çıktıların SQLite (`spor_salonu.db` / `veritabani.sql`) şeması, yabancı anahtar kuralları ve uygulama akışıyla uyumu ekip tarafından kontrol edilmiş ve test edilmiştir.
 
 ## GitHub Deposu
 
