@@ -1,8 +1,7 @@
 # Yapay Zekâ Kullanım Beyanı
 
 **Proje:** Spor Salonu Yönetim Sistemi (`S2_G03_Spor_Salonu`)  
-**Ekip:** Bora Berke Duyar, `ozn141` ve ekip üyeleri  
-**Tarih:** Aralık 2026
+**Ekip:** Bora Berke Duyar, Ozan Batı Yıldız ve Barış Polat  
 
 ## Kullanım Kapsamı
 
