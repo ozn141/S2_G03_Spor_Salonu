@@ -25,13 +25,17 @@ class PaketYoneticisi:
         self.veri_tabani = veri_tabani
     def paket_ekle(self, paket):
         baglanti = self.veri_tabani.baglan()
-        imlec = baglanti.execute(
-            "INSERT INTO paketler (paket_adi, sure_gun, ucret, aciklama, paket_tipi, pt_dahil) VALUES (?, ?, ?, ?, ?, ?)",
-            (paket.paket_adi, paket.sure_gun, paket.ucret, paket.aciklama, paket.paket_tipi, paket.pt_dahil),
-        )
-        baglanti.commit()
-        yeni_id = imlec.lastrowid
-        baglanti.close()
+        try:
+            imlec = baglanti.execute(
+                "INSERT INTO paketler (paket_adi, sure_gun, ucret, aciklama, paket_tipi, pt_dahil) VALUES (?, ?, ?, ?, ?, ?)",
+                (paket.paket_adi, paket.sure_gun, paket.ucret, paket.aciklama, paket.paket_tipi, paket.pt_dahil),
+            )
+            baglanti.commit()
+            yeni_id = imlec.lastrowid
+        except sqlite3.IntegrityError:
+            raise ValueError("Bu isimde bir paket zaten var.")
+        finally:
+            baglanti.close()
         paket.paket_id = yeni_id
         return paket
     def paketleri_listele(self):
@@ -46,10 +50,14 @@ class PaketYoneticisi:
         return sonuc
     def paket_guncelle(self,paket):
         baglanti = self.veri_tabani.baglan()
-        baglanti.execute("UPDATE paketler SET paket_adi=?, sure_gun=?, ucret=?, aciklama=?, paket_tipi=?, pt_dahil=? WHERE paket_id=?",
-        (paket.paket_adi, paket.sure_gun, paket.ucret, paket.aciklama, paket.paket_tipi, paket.pt_dahil, paket.paket_id))
-        baglanti.commit()
-        baglanti.close()
+        try:
+            baglanti.execute("UPDATE paketler SET paket_adi=?, sure_gun=?, ucret=?, aciklama=?, paket_tipi=?, pt_dahil=? WHERE paket_id=?",
+            (paket.paket_adi, paket.sure_gun, paket.ucret, paket.aciklama, paket.paket_tipi, paket.pt_dahil, paket.paket_id))
+            baglanti.commit()
+        except sqlite3.IntegrityError:
+            raise ValueError("Bu isimde bir paket zaten var.")
+        finally:
+            baglanti.close()
         return paket
     def paket_sil(self, paket_id):
         baglanti = self.veri_tabani.baglan()
